@@ -36,7 +36,7 @@ function Header() {
           </div>
         </a>
         <nav style={{ display: "flex", alignItems: "center", gap: 28, fontSize: 14 }}>
-          <a href="#apps" style={{ color: "var(--ink-soft)" }}>Apps</a>
+          <a href="#apps" style={{ color: "var(--ink-soft)" }}>作品一覧</a>
           <a href="#about" style={{ color: "var(--ink-soft)" }}>About</a>
           <a href="#news" style={{ color: "var(--ink-soft)" }}>News</a>
           <a href="#faq" style={{ color: "var(--ink-soft)" }}>FAQ</a>
@@ -107,8 +107,8 @@ function Hero() {
           }}>
             <strong style={{ color: "var(--ink)" }}>ThousandsOfTies</strong> は、
             親と子の小さな"結び目"のために生まれた、ゆるふわアプリ工房です。
-            手書き × AI採点の <em className="mincho">TutoTuto</em> を中心に、
-            家庭学習を助ける道具を少しずつ作っています。
+            家庭学習を助けるアプリから、金魚を育てるゲーム、話しかけると動くロボットまで、
+            作ったものを動画で紹介しています。
           </p>
           <div style={{ display: "flex", gap: 14, flexWrap: "wrap" }}>
             <a href="#apps" style={{
@@ -118,7 +118,7 @@ function Hero() {
               display: "inline-flex", alignItems: "center", gap: 10,
               boxShadow: "0 10px 24px -12px var(--green-deep)",
             }}>
-              アプリを見る <span>↓</span>
+              動画で作品を見る <span>↓</span>
             </a>
             <a href="https://thousandsofties.github.io/TutoTuto/" style={{
               padding: "16px 28px", borderRadius: 999,
@@ -133,9 +133,8 @@ function Hero() {
             display: "flex", gap: 32, marginTop: 48,
             paddingTop: 28, borderTop: "1px solid var(--rule)",
           }}>
-            <Stat n="3" label="公開中アプリ" />
-            <Stat n="1" label="開発中" />
-            <Stat n="∞" label="家庭の平和を" />
+            <Stat n={window.WORKS.length} label="紹介作品" />
+            <Stat n={window.WORKS.reduce((sum, work) => sum + work.videos.length, 0)} label="公開動画" />
           </div>
         </div>
         <div>
@@ -458,7 +457,53 @@ function AppCardCatalog({ app, isHovered, onEnter, onLeave }) {
 // ============================================================
 // APPS WRAPPER WITH LAYOUT SWITCH
 // ============================================================
-function AppsSection({ layout = "A" }) {
+function VideoWork({ work }) {
+  const [[videoId, label], ...related] = work.videos;
+  const watch = id => "https://www.youtube.com/watch?v=" + id;
+  return (
+    <article className="work-row" id={work.id} aria-labelledby={work.id + "-name"}>
+      <iframe title={work.name + "｜" + label}
+        src={"https://www.youtube-nocookie.com/embed/" + videoId}
+        loading="lazy" referrerPolicy="strict-origin-when-cross-origin"
+        allow="encrypted-media; picture-in-picture; fullscreen" allowFullScreen />
+      <div>
+        <div className="work-category">{work.category}</div>
+        <h3 className="mincho" id={work.id + "-name"}>{work.name}</h3>
+        <p>{work.desc}</p>
+        <div className="work-links">
+          {work.href && <a className="work-open" href={work.href}>{work.action} <span aria-hidden="true">→</span></a>}
+          <a className={work.href ? undefined : "work-open"} href={watch(videoId)}>
+            {work.href ? "YouTubeで見る" : label + "をYouTubeで見る"} <span aria-hidden="true">↗</span>
+          </a>
+          {related.map(([id, text]) => <a key={id} href={watch(id)}>{text} <span aria-hidden="true">↗</span></a>)}
+        </div>
+      </div>
+    </article>
+  );
+}
+
+function VideoWorks() {
+  const otherApps = window.APPS.filter(app => !window.WORKS.some(work => work.id === app.id));
+  return (
+    <section id="apps" aria-labelledby="works-title">
+      <div className="works-inner">
+        <window.Rule label="01 — Works" />
+        <h2 className="mincho" id="works-title">動画で見る、工房の作品</h2>
+        {window.WORKS.map(work => <VideoWork key={work.id} work={work} />)}
+        {otherApps.length > 0 && <div className="other-apps">
+          <h3 className="mincho">そのほかのアプリ</h3>
+          {otherApps.map(app => <div key={app.id}>
+            <strong>{app.locked ? app.name : <a href={app.href}>{app.name} ↗</a>}</strong>
+            <p>{app.locked ? app.status + "。 " : ""}{app.desc}</p>
+          </div>)}
+        </div>}
+      </div>
+    </section>
+  );
+}
+
+function AppsSection({ layout = "videos" }) {
+  if (layout === "videos") return <VideoWorks />;
   return (
     <section id="apps" style={{
       background: "var(--cream)", padding: "96px 32px",

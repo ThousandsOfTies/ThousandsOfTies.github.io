@@ -44,6 +44,48 @@
   a { color: inherit; text-decoration: none; }
   ::selection { background: var(--green); color: var(--paper); }
   #root { isolation: isolate; }
+  section[id], .work-row { scroll-margin-top: 84px; }
+  #apps { background: var(--cream); border-block: 1px solid var(--rule); }
+  .works-inner { max-width: 1200px; margin: auto; padding: clamp(44px, 6vw, 84px) 32px; }
+  #works-title { font-size: clamp(26px, 3.6vw, 48px); line-height: 1.35; margin: 0 0 36px; }
+  .work-row {
+    display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: clamp(28px, 5vw, 68px); align-items: center;
+    border-top: 1px solid var(--rule); padding-block: clamp(32px, 4vw, 54px);
+  }
+  .work-row iframe { display: block; width: 100%; aspect-ratio: 16/9; border: 0; border-radius: 12px; background: var(--cream-2); }
+  .work-category { display: flex; align-items: center; gap: 10px; color: var(--green); font-size: 13px; font-weight: 700; letter-spacing: .1em; }
+  .work-category::before { content: ""; width: 28px; border-top: 3px solid var(--honey); }
+  .work-row h3 { margin: 6px 0 14px; font-size: clamp(24px, 2.7vw, 36px); line-height: 1.4; }
+  .works-inner p { margin: 0; line-height: 1.9; color: var(--ink-soft); }
+  .work-links { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 22px; margin-top: 22px; font-size: 14px; }
+  .works-inner a { color: var(--green); font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+  .works-inner a:hover { color: var(--terra); }
+  .work-links .work-open { background: var(--green); color: var(--paper); padding: 11px 20px; border-radius: 30px; text-decoration: none; }
+  .work-links .work-open:hover { background: var(--green-soft); color: white; }
+  .other-apps { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 44px; border-top: 1px solid var(--rule); padding-top: 36px; }
+  .other-apps h3 { margin: 0; font-size: 24px; grid-column: 1/-1; }
+  .other-apps p { font-size: 14px; margin-top: 8px; }
+  @media (max-width: 820px) {
+    header > div { padding: 14px 18px !important; }
+    header nav a:not([href="#apps"]) { display: none !important; }
+    #top, #about, #news, #faq, footer, .works-inner { padding: 44px 20px !important; }
+    #top > div, #about > div, #news > div > div, footer > div > div:first-child, .work-row, .other-apps {
+      grid-template-columns: minmax(0, 1fr) !important; gap: 24px !important;
+    }
+    #about > div > div:first-child, #news > div > div > div:first-child { position: static !important; }
+    #top h1 { font-size: clamp(30px, 8vw, 48px) !important; }
+    #top > svg { display: none; }
+    #works-title { margin-bottom: 24px; }
+    .work-row p { font-size: 15px; }
+    .work-links { gap: 16px; }
+  }
+  @media (max-width: 520px) {
+    #about > div > div:last-child > div:last-child, #news li {
+      grid-template-columns: minmax(0, 1fr) !important; gap: 8px !important;
+    }
+    #top > div > div:first-child > div:first-child { flex-wrap: wrap; }
+  }
 </style>
 </head>
 <body>

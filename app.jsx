@@ -4,7 +4,7 @@ const { useState, useEffect } = React;
 // ============================================================
 // FULL PAGE WRAPPER (used inside artboard)
 // ============================================================
-function FullPage({ layout = "A", theme = "default" }) {
+function FullPage({ layout = "videos", theme = "default" }) {
   return (
     <div data-theme={theme === "default" ? undefined : theme} style={{
       background: "var(--paper)", color: "var(--ink)",
@@ -26,7 +26,7 @@ function FullPage({ layout = "A", theme = "default" }) {
 // ============================================================
 function App() {
   const TWEAKS = /*EDITMODE-BEGIN*/{
-    "layout": "A",
+    "layout": "videos",
     "theme": "default",
     "showCanvas": false
   }/*EDITMODE-END*/;
@@ -94,6 +94,7 @@ function MyTweaks({ tweaks, setTweaks }) {
             value={tweaks.layout}
             onChange={(v) => setTweaks({ layout: v })}
             options={[
+              { value: "videos", label: "動画で見る作品一覧" },
               { value: "A", label: "A · Editorial" },
               { value: "B", label: "B · Catalog (2×2)" },
               { value: "C", label: "C · Index list" },

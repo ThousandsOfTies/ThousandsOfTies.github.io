@@ -26,7 +26,7 @@ const APPS = [
     en: "Free Drill Library",
     tag: "無料PDFドリル配布",
     desc: "印刷して使える、ゆるふわ工房オリジナルの無料ドリル集。家庭でも教室でも自由に。",
-    href: "https://thousandsofties.github.io/doridori/",
+    href: "https://thousandsofties.github.io/DoriDori/",
     badge: "WIP",
     accent: "honey",
     status: "開発中",
@@ -40,7 +40,7 @@ const APPS = [
     en: "Conversational Practice",
     tag: "AI会話練習",
     desc: "AIと声で対話して、生きた英語/日本語を練習する。間違いを恐れずに話せる、忍耐強いパートナー。",
-    href: "https://thousandsofties.github.io/ai-livetalk/",
+    href: "https://thousandsofties.github.io/AI-LiveTalk/",
     badge: "BETA",
     accent: "terra",
     status: "公開中",
@@ -64,6 +64,44 @@ const APPS = [
   },
 ];
 
+// Add one entry per project, newest first. The first video is the embedded player.
+// Existing apps can reuse their APPS entry. Without an href the main link opens YouTube.
+window.WORKS = [
+  {
+    id: "english-structure", name: "ことばのならべかた", category: "英語学習",
+    desc: "「好き」と「いちご」、英語ではどっちが先？ 絵を見て日本語を英語の語順に並べ、英文と音声で答え合わせ。全4レベル、2,127問を無料で練習できます。",
+    href: "https://thousandsofties.github.io/EnglishStructureLearning/", action: "無料で練習する",
+    videos: [["p3iwGRuPvO0", "使い方と実演"]],
+  },
+  {
+    id: "myfriend", name: "MyFriend", category: "ロボット",
+    desc: "「前に進んで」と話しかけると、小さな脚が動き、声で返事が返ってきます。Gemini Liveとサーボを組み合わせて、会話しながら動く相棒を製作中です。",
+    videos: [["ZQzl4f0mC_E", "実機デモ"]],
+  },
+  {
+    id: "viberemote", name: "VibeRemote", category: "電子工作",
+    desc: "パソコンから離れていても、Codexからの質問に手元のボタンで答えられるリモコンです。M5StickS3版では、ボタンの長押しでチャットを切り替えられます。",
+    videos: [["EO8oCDxL9_Q", "M5StickS3版"], ["EGORwJodEdc", "M5StickC Plus2版"]],
+  },
+  {
+    id: "goldfish", name: "きんぎょづくり", category: "育成ゲーム",
+    desc: "好きな金魚を2匹選んで、生まれた子に名前をつけよう。どんな色や模様の金魚が生まれるかを楽しみながら、自分だけの水族館を育てるゲームです。",
+    href: "https://thousandsofties.github.io/GoldFishBreeder/", action: "金魚を育てる",
+    videos: [["EWZdqXjVOH4", "遊び方"]],
+  },
+  {
+    ...APPS.find(app => app.id === "tutotuto"), category: "家庭学習",
+    desc: "紙のドリルをペンで解いたら、AIが丸付け。勉強を終えてからスマホを楽しむ習慣づくりを、親子で続けられるようにしたアプリです。",
+    action: "TutoTutoを開く", videos: [["2rmlRFwRERM", "使い方"]],
+  },
+  {
+    ...APPS.find(app => app.id === "ailivetalk"), category: "AI会話",
+    desc: "お気に入りの3Dキャラクターと、ブラウザでおしゃべり。VRMモデルを読み込むと、スマホでも表情や声の変化を楽しみながら会話できます。",
+    action: "AI-LiveTalkを開く",
+    videos: [["WkLn2fmO7AE", "スマホでの実演"], ["oOkUXwt6grI", "アプリ紹介"], ["LcLz3DUnMUQ", "開発初期のデモ"]],
+  },
+];
+
 const NEWS = [
   { date: "2026.04.20", text: "AI-LiveTalk のベータ版を公開しました。" },
   { date: "2026.03.15", text: "DoriDori の開発を開始しました。" },
@@ -73,7 +111,7 @@ const NEWS = [
 
 const FAQS = [
   { q: "「ゆるふわアプリ工房」とは？", a: "個人開発の小さな工房です。家庭の学びをゆるく、しかし手堅く支える道具を、少しずつ作っています。" },
-  { q: "アプリは無料で使えますか？", a: "DoriDori と AI-LiveTalk は無料で使えます。TutoTuto は Stripe による月額課金制です。" },
+  { q: "アプリは無料で使えますか？", a: "「ことばのならべかた」、DoriDori、AI-LiveTalk は無料で使えます。TutoTuto は Stripe による月額課金制です。" },
   { q: "教育機関での利用は可能ですか？", a: "もちろんです。学校・塾・学習支援団体での利用、内容のフィードバックも歓迎します。お問い合わせフォームからご連絡ください。" },
   { q: "開発者です。コラボや貢献はできますか？", a: "歓迎します。一部はOSSとして公開しています。お問い合わせフォームから一言いただければ。" },
   { q: "今後どんなアプリが増えますか？", a: "「日本語でマスターする英語脳」を構想中です。家庭学習・親子のコミュニケーションを助ける小さな道具を、ゆっくり増やしていきます。" },

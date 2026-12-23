@@ -198,9 +198,9 @@ function Footer() {
             </p>
           </div>
           <FooterCol title="Apps" links={[
-            ["TutoTuto", "https://thousandsofties.github.io/TutoTuto/"],
-            ["DoriDori", "https://thousandsofties.github.io/DoriDori/"],
-            ["AI-LiveTalk", "https://thousandsofties.github.io/AI-LiveTalk/"],
+            ...window.WORKS.filter(work => work.href).map(work => [work.name, work.href]),
+            ...window.APPS.filter(app => !app.locked && !window.WORKS.some(work => work.id === app.id))
+              .map(app => [app.name, app.href]),
           ]} />
           <FooterCol title="Pages" links={[
             ["About", "#about"],
