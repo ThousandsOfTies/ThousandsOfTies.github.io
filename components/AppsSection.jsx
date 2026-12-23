@@ -5,48 +5,20 @@ const { useState, useEffect, useRef } = React;
 // HEADER
 // ============================================================
 function Header() {
-  const [scrolled, setScrolled] = useState(false);
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
   return (
-    <header style={{
-      position: "sticky", top: 0, zIndex: 50,
-      background: scrolled ? "color-mix(in oklab, var(--paper) 88%, transparent)" : "transparent",
-      backdropFilter: scrolled ? "blur(14px) saturate(1.1)" : "none",
-      borderBottom: scrolled ? "1px solid var(--rule)" : "1px solid transparent",
-      transition: "all .25s ease",
-    }}>
-      <div style={{
-        maxWidth: 1200, margin: "0 auto",
-        padding: "16px 32px",
-        display: "flex", alignItems: "center", justifyContent: "space-between",
-      }}>
-        <a href="#top" style={{ display: "flex", alignItems: "center", gap: 12 }}>
-          <window.KnotMark size={34} />
-          <div>
-            <div className="mincho" style={{ fontSize: 17, fontWeight: 700, color: "var(--ink)", lineHeight: 1 }}>
-              ThousandsOfTies
-            </div>
-            <div className="mono" style={{ fontSize: 9.5, color: "var(--ink-mute)", letterSpacing: 2, marginTop: 2 }}>
-              YURUFUWA APP STUDIO
-            </div>
-          </div>
+    <header className="studio-header">
+      <div>
+        <a className="brand" href="#top">
+          <window.KnotMark size={43} />
+          <span>ゆるふわアプリ工房<small className="mono">ThousandsOfTies</small></span>
         </a>
-        <nav style={{ display: "flex", alignItems: "center", gap: 28, fontSize: 14 }}>
-          <a href="#apps" style={{ color: "var(--ink-soft)" }}>作品一覧</a>
-          <a href="#about" style={{ color: "var(--ink-soft)" }}>About</a>
-          <a href="#news" style={{ color: "var(--ink-soft)" }}>News</a>
-          <a href="#faq" style={{ color: "var(--ink-soft)" }}>FAQ</a>
-          <a href="https://thousandsofties.github.io/TutoTuto/" style={{
-            background: "var(--ink)", color: "var(--paper)",
-            padding: "9px 18px", borderRadius: 999, fontSize: 13, fontWeight: 500,
-            display: "inline-flex", alignItems: "center", gap: 8,
-          }}>
-            TutoTutoを開く
-            <span style={{ fontSize: 11 }}>→</span>
+        <nav aria-label="メイン">
+          <a href="#apps">作品一覧</a>
+          <a href="#about">工房について</a>
+          <a href="#news">お知らせ</a>
+          <a href="#faq">FAQ</a>
+          <a className="channel" href="https://www.youtube.com/channel/UC3gFaA__aKk-xs10JbDa6MQ">
+            <span aria-hidden="true">▶</span> YouTube
           </a>
         </nav>
       </div>
@@ -55,110 +27,23 @@ function Header() {
 }
 window.Header = Header;
 
-// ============================================================
-// HERO
-// ============================================================
 function Hero() {
   return (
-    <section id="top" style={{
-      maxWidth: 1200, margin: "0 auto",
-      padding: "72px 32px 80px",
-      position: "relative",
-    }}>
-      {/* Decorative scribbles */}
-      <svg width="120" height="120" viewBox="0 0 120 120" style={{
-        position: "absolute", top: 40, right: 60, opacity: 0.6, pointerEvents: "none",
-      }} aria-hidden="true">
-        <path d="M 10 60 Q 30 20, 60 60 T 110 60" stroke="var(--honey)" strokeWidth="2.5" fill="none" strokeLinecap="round" />
-        <circle cx="100" cy="20" r="4" fill="var(--terra)" />
-        <path d="M 80 90 L 95 105 M 95 90 L 80 105" stroke="var(--green)" strokeWidth="2" strokeLinecap="round" />
-      </svg>
-
-      <div style={{
-        display: "grid", gridTemplateColumns: "1.15fr 1fr", gap: 56, alignItems: "center",
-      }}>
-        <div>
-          <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 24 }}>
-            <window.Pill color="green">EST. 2026</window.Pill>
-            <span className="mono" style={{ fontSize: 11, color: "var(--ink-mute)", letterSpacing: 2 }}>
-              YURUFUWA · APP · STUDIO
-            </span>
-          </div>
-          <h1 className="mincho" style={{
-            fontSize: "clamp(40px, 5.5vw, 76px)",
-            lineHeight: 1.12, fontWeight: 900, margin: "0 0 28px",
-            letterSpacing: "-0.01em",
-          }}>
-            家庭の学びを、<br />
-            <span style={{
-              fontStyle: "italic", color: "var(--green)",
-              position: "relative", display: "inline-block",
-            }}>
-              ゆるく
-              <span style={{ position: "absolute", left: -2, right: -2, bottom: -6 }}>
-                <window.Squiggle width={140} color="var(--honey)" />
-              </span>
-            </span>
-            支える道具。
-          </h1>
-          <p style={{
-            fontSize: 17, lineHeight: 1.85, color: "var(--ink-soft)",
-            margin: "0 0 36px", maxWidth: 540,
-          }}>
-            <strong style={{ color: "var(--ink)" }}>ThousandsOfTies</strong> は、
-            親と子の小さな"結び目"のために生まれた、ゆるふわアプリ工房です。
-            家庭学習を助けるアプリから、金魚を育てるゲーム、話しかけると動くロボットまで、
-            作ったものを動画で紹介しています。
-          </p>
-          <div style={{ display: "flex", gap: 14, flexWrap: "wrap" }}>
-            <a href="#apps" style={{
-              background: "var(--green)", color: "var(--paper)",
-              padding: "16px 28px", borderRadius: 999,
-              fontSize: 15, fontWeight: 500,
-              display: "inline-flex", alignItems: "center", gap: 10,
-              boxShadow: "0 10px 24px -12px var(--green-deep)",
-            }}>
-              動画で作品を見る <span>↓</span>
-            </a>
-            <a href="https://thousandsofties.github.io/TutoTuto/" style={{
-              padding: "16px 28px", borderRadius: 999,
-              fontSize: 15, fontWeight: 500,
-              border: "1.5px solid var(--ink)", color: "var(--ink)",
-              display: "inline-flex", alignItems: "center", gap: 10,
-            }}>
-              TutoTutoを起動 <span>→</span>
-            </a>
-          </div>
-          <div style={{
-            display: "flex", gap: 32, marginTop: 48,
-            paddingTop: 28, borderTop: "1px solid var(--rule)",
-          }}>
-            <Stat n={window.WORKS.length} label="紹介作品" />
-            <Stat n={window.WORKS.reduce((sum, work) => sum + work.videos.length, 0)} label="公開動画" />
+    <section id="top" aria-labelledby="intro-title">
+      <div className="studio-intro">
+        <div className="intro-copy">
+          <p className="byline">パパエンジニアとAIのものづくり</p>
+          <h1 id="intro-title">パパ、これ<br /><em>つくれる？</em></h1>
+          <p className="intro-text">娘の「これほしい」と、僕の「やってみたい」。<br className="wide-break" />
+            AIと相談しながら、金魚を育てるゲームや、<br className="wide-break" />話しかけると動くロボットを作っています。</p>
+          <div className="intro-actions">
+            <a href="#apps">動画で作品を見る <span aria-hidden="true">↓</span></a>
+            <a href="#about">工房について</a>
           </div>
         </div>
-        <div>
-          <window.GateMark />
-          <p className="mincho" style={{
-            fontSize: 13, color: "var(--ink-mute)",
-            textAlign: "center", margin: "16px 0 0", fontStyle: "italic",
-          }}>
-            ―― ドリルを通れば、その先は自由。
-          </p>
-        </div>
+        <div className="illustration"><window.Workbench /></div>
       </div>
     </section>
-  );
-}
-
-function Stat({ n, label }) {
-  return (
-    <div>
-      <div className="mincho" style={{ fontSize: 32, fontWeight: 700, color: "var(--green)", lineHeight: 1 }}>{n}</div>
-      <div className="mono" style={{ fontSize: 10.5, letterSpacing: 1.5, color: "var(--ink-mute)", marginTop: 6 }}>
-        {label}
-      </div>
-    </div>
   );
 }
 window.Hero = Hero;

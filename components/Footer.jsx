@@ -6,69 +6,20 @@ const { useState } = React;
 // ============================================================
 function About() {
   return (
-    <section id="about" style={{
-      maxWidth: 1200, margin: "0 auto", padding: "96px 32px",
-    }}>
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 1.4fr", gap: 64, alignItems: "start" }}>
-        <div style={{ position: "sticky", top: 100 }}>
-          <window.Rule label="02 — About" />
-          <h2 className="mincho" style={{
-            fontSize: "clamp(32px, 3.6vw, 48px)", margin: 0, fontWeight: 700,
-            letterSpacing: "-0.01em", lineHeight: 1.2,
-          }}>
-            千の結び目を、<br />家庭にひとつずつ。
-          </h2>
-          <div style={{ marginTop: 24 }}>
-            <window.Squiggle width={180} color="var(--terra)" />
-          </div>
+    <section id="about" aria-labelledby="about-title">
+      <window.Rule label="02 — About" />
+      <div className="studio-story">
+        <div>
+          <h2 className="mincho" id="about-title">きっかけは、<br />だいたい家の中。</h2>
+          <window.Squiggle width={152} color="var(--terra)" />
         </div>
         <div>
-          <p style={{ fontSize: 17, lineHeight: 1.95, color: "var(--ink-2)", margin: "0 0 28px" }}>
-            <strong className="mincho">ThousandsOfTies</strong> ―― 千のつながり、千の結び目。<br />
-            親と子、勉強と遊び、紙とデジタル、AIと人間。<br />
-            一見すると相反するものたちを、ゆるく結び直す道具を作っています。
-          </p>
-          <div style={{
-            background: "var(--cream-2)",
-            border: "1px solid var(--rule)",
-            borderRadius: 18, padding: "32px 36px",
-            margin: "32px 0", position: "relative",
-            transform: "rotate(-0.3deg)",
-          }}>
-            <span className="mincho" style={{
-              position: "absolute", top: -16, left: 28,
-              fontSize: 64, color: "var(--green)", lineHeight: 1, fontStyle: "italic",
-            }}>“</span>
-            <p className="mincho" style={{ fontSize: 18, lineHeight: 1.85, color: "var(--ink)", margin: 0, fontStyle: "italic" }}>
-              人間のプロ家庭教師には勝てません。<br />
-              でも、AIは文句を言わず、いつでも付き合ってくれる。<br />
-              紙の温かみを残しながら、丸付け待ちの時間をゼロに。
-            </p>
-          </div>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 20, marginTop: 40 }}>
-            <Principle n="01" title="ゆるく、しかし手堅く" body="毎日続けられる、無理のない学習リズムをつくる。" />
-            <Principle n="02" title="アナログ × デジタル" body="手書きの脳科学的効果と、デジタルの即応性をあわせる。" />
-            <Principle n="03" title="家庭の平和のために" body="親が叱らず、子が安心して遊べる時間をつくる。" />
-          </div>
+          <p>こんにちは。ゆるふわアプリ工房のパパエンジニアです。娘のリクエストも、僕の思いつきも、まずはAIに「どうやったら作れる？」と相談しています。</p>
+          <p>たとえば、娘がほしがっていたのは、好きな金魚を2匹選んで、どんな子が生まれるか楽しめるゲーム。そうしてできたのが<a href="#goldfish">「きんぎょづくり」</a>です。</p>
+          <p>一方、僕の悩みは、パソコンを離れたときに限ってAIが質問の答えを待っていること。手元のボタンで返事ができたらいいな、と作ったのが<a href="#viberemote">VibeRemote</a>。……スマホでよくない？ という気もしますけどね。</p>
         </div>
       </div>
     </section>
-  );
-}
-
-function Principle({ n, title, body }) {
-  return (
-    <div style={{ borderTop: "1px solid var(--ink)", paddingTop: 16 }}>
-      <div className="mono" style={{ fontSize: 11, letterSpacing: 2, color: "var(--green)", marginBottom: 10 }}>
-        {n}
-      </div>
-      <h4 className="mincho" style={{ fontSize: 17, margin: "0 0 8px", fontWeight: 700, color: "var(--ink)" }}>
-        {title}
-      </h4>
-      <p style={{ fontSize: 13.5, lineHeight: 1.7, color: "var(--ink-soft)", margin: 0 }}>
-        {body}
-      </p>
-    </div>
   );
 }
 window.About = About;
@@ -93,7 +44,7 @@ function News() {
               お知らせ
             </h2>
             <p style={{ color: "var(--moss)", marginTop: 12, fontSize: 14 }}>
-              更新は不定期、ゆっくりです。
+              新作や実験の様子をYouTubeで公開しています。
             </p>
           </div>
           <ul style={{ listStyle: "none", padding: 0, margin: 0 }}>
@@ -107,7 +58,7 @@ function News() {
                 <span className="mono" style={{ fontSize: 12, color: "var(--moss)", letterSpacing: 1, paddingTop: 2 }}>
                   {n.date}
                 </span>
-                <span style={{ fontSize: 15, lineHeight: 1.7 }}>{n.text}</span>
+                <span style={{ fontSize: 15, lineHeight: 1.7 }}>{n.work ? <a style={{ textDecoration: "underline", textUnderlineOffset: 5 }} href={"#" + n.work}>{n.text}</a> : n.text}</span>
               </li>
             ))}
           </ul>
@@ -194,13 +145,14 @@ function Footer() {
               <div className="mincho" style={{ fontSize: 20, fontWeight: 700 }}>ThousandsOfTies</div>
             </div>
             <p style={{ fontSize: 13.5, color: "var(--ink-soft)", lineHeight: 1.8, margin: 0, maxWidth: 360 }}>
-              ゆるふわアプリ工房。家庭の小さな結び目に、AIの少しの手助けを。
+              ゆるふわアプリ工房。パパエンジニアがAIと作ったアプリ、ゲーム、電子工作を紹介しています。
             </p>
           </div>
           <FooterCol title="Apps" links={window.WORKS.filter(work => work.href).map(work => [work.name, work.href])} />
           <FooterCol title="Pages" links={[
-            ["About", "#about"],
-            ["News", "#news"],
+            ["作品一覧", "#apps"],
+            ["工房について", "#about"],
+            ["お知らせ", "#news"],
             ["FAQ", "#faq"],
           ]} />
           <FooterCol title="Info" links={[
