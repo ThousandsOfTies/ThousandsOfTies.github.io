@@ -483,20 +483,12 @@ function VideoWork({ work }) {
 }
 
 function VideoWorks() {
-  const otherApps = window.APPS.filter(app => !window.WORKS.some(work => work.id === app.id));
   return (
     <section id="apps" aria-labelledby="works-title">
       <div className="works-inner">
         <window.Rule label="01 — Works" />
         <h2 className="mincho" id="works-title">動画で見る、工房の作品</h2>
         {window.WORKS.map(work => <VideoWork key={work.id} work={work} />)}
-        {otherApps.length > 0 && <div className="other-apps">
-          <h3 className="mincho">そのほかのアプリ</h3>
-          {otherApps.map(app => <div key={app.id}>
-            <strong>{app.locked ? app.name : <a href={app.href}>{app.name} ↗</a>}</strong>
-            <p>{app.locked ? app.status + "。 " : ""}{app.desc}</p>
-          </div>)}
-        </div>}
       </div>
     </section>
   );

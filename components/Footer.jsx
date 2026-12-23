@@ -197,11 +197,7 @@ function Footer() {
               ゆるふわアプリ工房。家庭の小さな結び目に、AIの少しの手助けを。
             </p>
           </div>
-          <FooterCol title="Apps" links={[
-            ...window.WORKS.filter(work => work.href).map(work => [work.name, work.href]),
-            ...window.APPS.filter(app => !app.locked && !window.WORKS.some(work => work.id === app.id))
-              .map(app => [app.name, app.href]),
-          ]} />
+          <FooterCol title="Apps" links={window.WORKS.filter(work => work.href).map(work => [work.name, work.href])} />
           <FooterCol title="Pages" links={[
             ["About", "#about"],
             ["News", "#news"],
